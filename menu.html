@@ -45,8 +45,153 @@
     </div>
   </section>
 
-  <!-- Antipasti -->
-  <section class="menu-section">
+  <!-- Premium Menu -->
+  <section class="menu-section premium-menu" id="menu">
+    <div class="container">
+      <div class="menu-heading">
+        <div>
+          <div class="section-tag">Chef selection</div>
+          <h2 class="menu-title">Меню ресторана</h2>
+        </div>
+        <p>Категории, авторские блюда и удобные карточки для быстрого выбора. Всё адаптировано под телефон.</p>
+      </div>
+
+      <div class="menu-tabs" aria-label="Menu categories">
+        <button class="menu-tab active" data-filter="all">Все блюда</button>
+        <button class="menu-tab" data-filter="starters">Закуски</button>
+        <button class="menu-tab" data-filter="salads">Салаты</button>
+        <button class="menu-tab" data-filter="soups">Первые</button>
+        <button class="menu-tab" data-filter="grill">Гриль</button>
+        <button class="menu-tab" data-filter="seafood">Рыба</button>
+        <button class="menu-tab" data-filter="desserts">Десерты</button>
+      </div>
+
+      <div class="menu-grid">
+        <article class="menu-card signature" data-category="starters">
+          <div class="card-image"><img src="trt_2-removebg-preview.png" alt="Брускетта с томатами"></div>
+          <div class="card-content">
+            <div class="dish-meta"><span>Starter</span><span>10 min</span></div>
+            <h3>Брускетта с томатами</h3>
+            <p>Хрустящий хлеб, спелые томаты, базилик, оливковое масло и бальзамический крем.</p>
+            <div class="card-bottom"><span class="price">120 c</span><button onclick="addToCart('Брускетта с томатами',120)">Добавить</button></div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="starters">
+          <div class="card-image"><img src="trt_2-removebg-preview.png" alt="Сырная тарелка"></div>
+          <div class="card-content">
+            <div class="dish-meta"><span>Cold plate</span><span>Premium</span></div>
+            <h3>Сырная тарелка</h3>
+            <p>Ассорти выдержанных сыров, орехи, мёд, виноград и домашние крекеры.</p>
+            <div class="card-bottom"><span class="price">180 c</span><button onclick="addToCart('Сырная тарелка',180)">Добавить</button></div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="salads">
+          <div class="card-image"><img src="trt_2-removebg-preview.png" alt="Цезарь с курицей"></div>
+          <div class="card-content">
+            <div class="dish-meta"><span>Salad</span><span>Classic</span></div>
+            <h3>Цезарь с курицей</h3>
+            <p>Курица гриль, айсберг, пармезан, крутоны и фирменный соус цезарь.</p>
+            <div class="card-bottom"><span class="price">140 c</span><button onclick="addToCart('Цезарь с курицей',140)">Добавить</button></div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="salads">
+          <div class="card-image"><img src="trt_2-removebg-preview.png" alt="Греческий салат"></div>
+          <div class="card-content">
+            <div class="dish-meta"><span>Fresh</span><span>Vegetarian</span></div>
+            <h3>Греческий салат</h3>
+            <p>Огурцы, томаты, сладкий перец, оливки, фета и ароматная заправка.</p>
+            <div class="card-bottom"><span class="price">130 c</span><button onclick="addToCart('Греческий салат',130)">Добавить</button></div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="soups">
+          <div class="card-image"><img src="trt_2-removebg-preview.png" alt="Крем-суп грибной"></div>
+          <div class="card-content">
+            <div class="dish-meta"><span>Soup</span><span>Warm</span></div>
+            <h3>Крем-суп грибной</h3>
+            <p>Нежный крем-суп из шампиньонов со сливками, зеленью и хрустящими гренками.</p>
+            <div class="card-bottom"><span class="price">115 c</span><button onclick="addToCart('Крем-суп грибной',115)">Добавить</button></div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="soups">
+          <div class="card-image"><img src="trt_2-removebg-preview.png" alt="Томатный суп"></div>
+          <div class="card-content">
+            <div class="dish-meta"><span>Soup</span><span>Spicy</span></div>
+            <h3>Томатный суп</h3>
+            <p>Томаты, базилик, чеснок, оливковое масло и мягкий сливочный акцент.</p>
+            <div class="card-bottom"><span class="price">105 c</span><button onclick="addToCart('Томатный суп',105)">Добавить</button></div>
+          </div>
+        </article>
+
+        <article class="menu-card signature" data-category="grill">
+          <div class="card-image"><img src="trt_2-removebg-preview.png" alt="Стейк рибай"></div>
+          <div class="card-content">
+            <div class="dish-meta"><span>Grill</span><span>Chef's choice</span></div>
+            <h3>Стейк рибай</h3>
+            <p>Сочный говяжий стейк с розмарином, перечным соусом и картофельным гратеном.</p>
+            <div class="card-bottom"><span class="price">320 c</span><button onclick="addToCart('Стейк рибай',320)">Добавить</button></div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="grill">
+          <div class="card-image"><img src="trt_2-removebg-preview.png" alt="Шашлык из баранины"></div>
+          <div class="card-content">
+            <div class="dish-meta"><span>Fire</span><span>Grill</span></div>
+            <h3>Шашлык из баранины</h3>
+            <p>Маринованная баранина на углях, лук, зелень и фирменный томатный соус.</p>
+            <div class="card-bottom"><span class="price">210 c</span><button onclick="addToCart('Шашлык из баранины',210)">Добавить</button></div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="seafood">
+          <div class="card-image"><img src="trt_2-removebg-preview.png" alt="Лосось на гриле"></div>
+          <div class="card-content">
+            <div class="dish-meta"><span>Seafood</span><span>Light</span></div>
+            <h3>Лосось на гриле</h3>
+            <p>Филе лосося, лимонное масло, овощи гриль и соус на основе зелени.</p>
+            <div class="card-bottom"><span class="price">260 c</span><button onclick="addToCart('Лосось на гриле',260)">Добавить</button></div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="seafood">
+          <div class="card-image"><img src="trt_2-removebg-preview.png" alt="Креветки с чесноком"></div>
+          <div class="card-content">
+            <div class="dish-meta"><span>Seafood</span><span>Hot pan</span></div>
+            <h3>Креветки с чесноком</h3>
+            <p>Креветки в сливочно-чесночном соусе с зеленью, лимоном и чиабаттой.</p>
+            <div class="card-bottom"><span class="price">230 c</span><button onclick="addToCart('Креветки с чесноком',230)">Добавить</button></div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="desserts">
+          <div class="card-image"><img src="trt_2-removebg-preview.png" alt="Тирамису"></div>
+          <div class="card-content">
+            <div class="dish-meta"><span>Dessert</span><span>Italian</span></div>
+            <h3>Тирамису</h3>
+            <p>Классический десерт с маскарпоне, кофе, савоярди и лёгкой какао-пудрой.</p>
+            <div class="card-bottom"><span class="price">95 c</span><button onclick="addToCart('Тирамису',95)">Добавить</button></div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="desserts">
+          <div class="card-image"><img src="trt_2-removebg-preview.png" alt="Шоколадный фондан"></div>
+          <div class="card-content">
+            <div class="dish-meta"><span>Dessert</span><span>Hot</span></div>
+            <h3>Шоколадный фондан</h3>
+            <p>Тёплый шоколадный кекс с жидким центром, ягодами и ванильным мороженым.</p>
+            <div class="card-bottom"><span class="price">110 c</span><button onclick="addToCart('Шоколадный фондан',110)">Добавить</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legacy menu backup -->
+  <section class="menu-section legacy-menu" hidden>
 
   <h2 class="menu-title">Наше меню</h2>
 
@@ -361,20 +506,37 @@
 
    
   // открытие / закрытие категории
-  document.querySelectorAll(".category-toggle").forEach(btn => {
-    btn.addEventListener("click", function () {
-      const content = this.nextElementSibling;
-      content.style.display =
-        content.style.display === "block" ? "none" : "block";
+    const menuTabs = document.querySelectorAll('.menu-tab');
+    const menuCards = document.querySelectorAll('.premium-menu .menu-card');
+
+    menuTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const filter = tab.dataset.filter;
+
+        menuTabs.forEach(item => item.classList.remove('active'));
+        tab.classList.add('active');
+
+        menuCards.forEach(card => {
+          const shouldShow = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('is-hidden', !shouldShow);
+        });
+      });
     });
-  });
 
   // простая корзина
   let cart = [];
 
   function addToCart(name, price) {
     cart.push({ name, price });
-    alert(name + " добавлен в корзину");
+    const notice = document.createElement('div');
+    notice.className = 'menu-toast';
+    notice.textContent = `Блюдо «${name}» добавлено в заказ`;
+    document.body.appendChild(notice);
+    setTimeout(() => notice.classList.add('show'), 10);
+    setTimeout(() => {
+      notice.classList.remove('show');
+      setTimeout(() => notice.remove(), 250);
+    }, 1800);
     console.log(cart);
   }
 

@@ -1367,6 +1367,338 @@ em {
 }
 
 
+/* ---------- Premium restaurant menu redesign ---------- */
+.premium-menu {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(72px, 8vw, 120px) 0;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(139, 94, 60, 0.18), transparent 34%),
+    radial-gradient(circle at 88% 16%, rgba(46, 74, 61, 0.14), transparent 30%),
+    linear-gradient(180deg, #f8f3ea 0%, #efe5d6 100%);
+}
+
+.premium-menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .28;
+  background-image:
+    linear-gradient(rgba(58, 46, 42, .06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(58, 46, 42, .06) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(circle at center, #000, transparent 78%);
+}
+
+.premium-menu .container {
+  position: relative;
+  z-index: 1;
+}
+
+.menu-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(260px, .55fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: end;
+  margin-bottom: clamp(28px, 4vw, 54px);
+}
+
+.premium-menu .menu-title {
+  margin: 0;
+  text-align: left;
+  font-size: clamp(44px, 7vw, 96px);
+  line-height: .9;
+  letter-spacing: -.055em;
+  color: #2d211d;
+}
+
+.menu-heading p {
+  margin: 0 0 .4rem;
+  color: rgba(58, 46, 42, .72);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.menu-tabs {
+  position: sticky;
+  top: 86px;
+  z-index: 5;
+  display: flex;
+  gap: .55rem;
+  margin-bottom: clamp(26px, 4vw, 46px);
+  padding: .55rem;
+  overflow-x: auto;
+  border: 1px solid rgba(58, 46, 42, .12);
+  border-radius: 999px;
+  background: rgba(255, 251, 244, .72);
+  box-shadow: 0 18px 48px rgba(58, 46, 42, .08);
+  backdrop-filter: blur(18px);
+  scrollbar-width: none;
+}
+
+.menu-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.menu-tab {
+  flex: 0 0 auto;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: .82rem 1.15rem;
+  background: transparent;
+  color: #4a3a33;
+  font-weight: 700;
+  font-size: .82rem;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: transform .22s ease, background .22s ease, color .22s ease, border-color .22s ease;
+}
+
+.menu-tab:hover {
+  transform: translateY(-1px);
+  border-color: rgba(139, 94, 60, .22);
+}
+
+.menu-tab.active {
+  color: #fff;
+  background: linear-gradient(135deg, #2e4a3d, #8b5e3c);
+  box-shadow: 0 10px 28px rgba(46, 74, 61, .18);
+}
+
+.premium-menu .menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 30px);
+}
+
+.premium-menu .menu-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(58, 46, 42, .12);
+  border-radius: 28px;
+  padding: 0;
+  background: rgba(255, 252, 247, .86);
+  box-shadow: 0 24px 60px rgba(58, 46, 42, .11);
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease, opacity .2s ease;
+}
+
+.premium-menu .menu-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .75;
+  background: linear-gradient(135deg, rgba(255,255,255,.62), transparent 42%);
+}
+
+.premium-menu .menu-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(139, 94, 60, .25);
+  box-shadow: 0 32px 82px rgba(58, 46, 42, .17);
+}
+
+.premium-menu .menu-card.is-hidden {
+  display: none;
+}
+
+.premium-menu .menu-card.signature {
+  grid-column: span 2;
+}
+
+.premium-menu .card-image {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(245, 189, 104, .38), transparent 32%),
+    linear-gradient(135deg, #2e4a3d, #8b5e3c);
+}
+
+.premium-menu .card-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,.28));
+}
+
+.premium-menu .card-image img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 22px;
+  filter: drop-shadow(0 24px 32px rgba(0,0,0,.28));
+  transition: transform .35s ease;
+}
+
+.premium-menu .menu-card:hover .card-image img {
+  transform: scale(1.06) rotate(-1deg);
+}
+
+.premium-menu .card-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.35rem;
+}
+
+.dish-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-bottom: .75rem;
+}
+
+.dish-meta span {
+  border: 1px solid rgba(139, 94, 60, .18);
+  border-radius: 999px;
+  padding: .32rem .55rem;
+  color: rgba(58, 46, 42, .7);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.premium-menu .card-content h3 {
+  margin: 0 0 .55rem;
+  color: #2d211d;
+  font-size: clamp(1.18rem, 2vw, 1.55rem);
+  letter-spacing: -.035em;
+}
+
+.premium-menu .card-content p {
+  margin: 0 0 1.25rem;
+  color: rgba(58, 46, 42, .67);
+  font-size: .95rem;
+  line-height: 1.65;
+}
+
+.premium-menu .card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.premium-menu .price {
+  color: #2e4a3d;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: -.02em;
+}
+
+.premium-menu .menu-card button {
+  border: 0;
+  border-radius: 999px;
+  padding: .8rem 1.05rem;
+  color: #fff;
+  background: #2e4a3d;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .22s ease, background .22s ease;
+}
+
+.premium-menu .menu-card button:hover {
+  transform: translateY(-1px);
+  background: #8b5e3c;
+}
+
+.menu-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 1000;
+  max-width: calc(100vw - 32px);
+  transform: translate(-50%, 18px);
+  opacity: 0;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 999px;
+  padding: .95rem 1.2rem;
+  color: #fff;
+  background: rgba(46, 74, 61, .94);
+  box-shadow: 0 18px 45px rgba(0,0,0,.22);
+  font-weight: 800;
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+.menu-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 980px) {
+  .menu-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .premium-menu .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .premium-menu .menu-card.signature {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .premium-menu {
+    padding: 58px 0;
+  }
+
+  .premium-menu .menu-title {
+    font-size: 44px;
+  }
+
+  .menu-tabs {
+    top: 72px;
+    margin-left: calc(var(--space-md) * -1);
+    margin-right: calc(var(--space-md) * -1);
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .menu-tab {
+    padding: .72rem .95rem;
+  }
+
+  .premium-menu .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .premium-menu .menu-card {
+    border-radius: 22px;
+  }
+
+  .premium-menu .card-image {
+    height: 205px;
+  }
+
+  .premium-menu .card-content {
+    padding: 1.1rem;
+  }
+
+  .premium-menu .card-bottom {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .premium-menu .menu-card button {
+    width: 100%;
+  }
+}
+
+
 
 .menu-grid {
   display: grid;
